@@ -14,6 +14,22 @@ Pipeline universal de animação por IA sem perda de consistência (**ComfyUI He
 
 ---
 
+## 🎬 Vídeo de Demonstração (Resultado bruto de passagem única)
+
+[![Demo Video](https://img.youtube.com/vi/ppiYHcLp-mY/maxresdefault.jpg)](https://youtu.be/ppiYHcLp-mY)
+
+- **Assista no YouTube:** https://youtu.be/ppiYHcLp-mY
+- **Sem edição manual:** Este vídeo **não foi retocado nem editado manualmente** — é o resultado direto após **uma única execução automática** do programa.
+
+---
+
+## 🤖 Requisitos de Inteligência do Agente de IA (Nuvem e Modelos Locais)
+
+- **Modelos testados:** Testado de ponta a ponta no **Gemini 4 Carbon (Medium)** e **GPT 6.2 Sol (High)**.
+- **Inteligência mínima para Agente IA Local:** Um **modelo local multimodal (Visão + Tool-Calling) na faixa de 24B–32B parâmetros** é suficiente — ex.: **Qwen3-VL-30B / Qwen3.8-27B (Q4_K_M+)**, **Gemma 3 27B IT** ou **Mistral Small 3.1 24B+**.
+
+---
+
 ## Ambiente de Hardware e Software Testado
 
 | Componente | Versão / Especificação Testada |

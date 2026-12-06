@@ -14,6 +14,22 @@ Universelle, driftfreie KI-Animations-Pipeline (**ComfyUI Headless + FFmpeg + Wh
 
 ---
 
+## 🎬 Demo-Video (Unbearbeitetes Ergebnis nach einem Durchlauf)
+
+[![Demo Video](https://img.youtube.com/vi/ppiYHcLp-mY/maxresdefault.jpg)](https://youtu.be/ppiYHcLp-mY)
+
+- **Auf YouTube ansehen:** https://youtu.be/ppiYHcLp-mY
+- **Keine manuelle Nachbearbeitung:** Dieses Video wurde **nachträglich nicht manuell korrigiert oder geschnitten** — es zeigt das direkte Ergebnis nach **einem einzigen automatischen Durchlauf** des Programms.
+
+---
+
+## 🤖 Mindestanforderungen an den KI-Agenten (Cloud & Lokale LLMs)
+
+- **Getestete Modelle:** Vollständig getestet mit **Gemini 4 Carbon (Medium)** und **GPT 6.2 Sol (High)**.
+- **Minimale lokale Modell-Intelligenz:** Da alle Skripte in `tools/` fertig vorliegen, genügt ein **lokales multimodales Modell (Vision + Tool-Calling) der 24B–32B-Klasse** — z. B. **Qwen3-VL-30B / Qwen3.8-27B (Q4_K_M+)**, **Gemma 3 27B IT** oder **Mistral Small 3.1 24B+**.
+
+---
+
 ## Getestete Hardware- und Software-Umgebung
 
 | Komponente | Getestete Version / Spezifikation |

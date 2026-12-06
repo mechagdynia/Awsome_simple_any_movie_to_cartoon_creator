@@ -14,6 +14,22 @@ Pipeline universal de animación por IA sin deriva visual (**ComfyUI Headless + 
 
 ---
 
+## 🎬 Vídeo de demostración (resultado puro en una sola pasada)
+
+[![Vídeo Demo](https://img.youtube.com/vi/ppiYHcLp-mY/maxresdefault.jpg)](https://youtu.be/ppiYHcLp-mY)
+
+- **Ver en YouTube:** https://youtu.be/ppiYHcLp-mY
+- **Sin retoques manuales:** Este vídeo **no fue editado ni corregido manualmente** — es el resultado directo obtenido tras **una única ejecución automática** del programa.
+
+---
+
+## 🤖 Inteligencia mínima del Agente de IA (Modelos Cloud y Locales)
+
+- **Modelos Cloud probados:** Verificado de principio a fin en **Gemini 4 Carbon (Medium)** y **GPT 6.2 Sol (High)**.
+- **Inteligencia mínima de modelo IA local:** Como toda la lógica está preprogramada en `tools/`, basta un **modelo local multimodal (Visión + Tool-Calling) de clase 24B–32B** — p. ej. **Qwen3-VL-30B / Qwen3.8-27B (Q4_K_M+)**, **Gemma 3 27B IT** o **Mistral Small 3.1 24B+** (o un LLM `14B–27B` si la revisión visual QC la realiza un humano).
+
+---
+
 ## Entorno de hardware y software probado
 
 | Componente | Versión / Especificación probada |

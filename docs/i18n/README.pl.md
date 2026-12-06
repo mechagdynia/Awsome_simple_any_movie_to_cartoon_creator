@@ -14,6 +14,24 @@ Uniwersalny, bezdryfowy pipeline produkcyjny (**ComfyUI Headless + FFmpeg + Whis
 
 ---
 
+## 🎬 Przykładowy film Demo (surowy efekt po jednym przejściu)
+
+[![Film Demo - pojedyncze przejście programu](https://img.youtube.com/vi/ppiYHcLp-mY/maxresdefault.jpg)](https://youtu.be/ppiYHcLp-mY)
+
+- **Zobacz na YouTube:** https://youtu.be/ppiYHcLp-mY
+- **Zero ręcznych poprawek:** Powyższy film **nie był ręcznie poprawiany ani przemontowywany** — to bezpośredni efekt uzyskany **po jednym automatycznym przejściu programu**.
+
+---
+
+## 🤖 Wymagana inteligencja Agenta AI (Chmura i Modele Lokalne)
+
+Ponieważ cała logika wykonawcza (detekcja scen, dobór profilu GPU, ciche pilnowanie kolejki ComfyUI, mapowanie głosu `F0`/`MFCC` i montaż FFmpeg) jest już gotowa w skryptach `tools/`, agent AI nie musi pisać kodu od zera.
+
+- **Przetestowane modele chmurowe:** Pełna automatyzacja przetestowana na **Gemini 4 Carbon (Medium)** oraz **GPT 6.2 Sol (Wysoki / High)**.
+- **Minimalna inteligencja lokalnego modelu Agenta AI:** Do samodzielnego przeprowadzenia całej automatyzacji lokalnie (wywoływanie komend z `SYSTEM_PROMPT.md`, budowa `bible.json` / `shot_list.json` oraz wizualna ocena arkuszy `preview_grid.png` i QC) wystarczy **lokalny model multimodalny (Vision + Tool-Calling) klasy 24B–32B parametrów**, np. **Qwen3-VL-30B / Qwen3.8-27B (Q4_K_M+)**, **Gemma 3 27B IT** lub **Mistral Small 3.1 24B+** (lub model tekstowy `14B–27B` ze stabilnym tool-callingiem, jeśli siatki QC zatwierdza człowiek).
+
+---
+
 ## Środowisko referencyjne (przetestowana konfiguracja)
 
 | Element | Przetestowana wersja / specyfikacja |

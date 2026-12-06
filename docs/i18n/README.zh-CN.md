@@ -14,6 +14,22 @@
 
 ---
 
+## 🎬 演示视频（单次全自动运行原始输出）
+
+[![单次运行演示视频](https://img.youtube.com/vi/ppiYHcLp-mY/maxresdefault.jpg)](https://youtu.be/ppiYHcLp-mY)
+
+- **YouTube 链接：** https://youtu.be/ppiYHcLp-mY
+- **零后期人工修改：** 该视频**未经过任何人工修补或剪辑**——完全是本程序**单次自动运行（Single-Pass）**生成的原始效果。
+
+---
+
+## 🤖 AI 代理模型能力要求（云端与本地大模型）
+
+- **已测试的云端旗舰模型：** 已在 **Gemini 4 Carbon (Medium)** 与 **GPT 6.2 Sol (High)** 上完整验证。
+- **本地 AI 代理最低智能要求：** 由于核心脚本已全部预置在 `tools/` 中，本地运行自动化仅需具备稳定工具调用（Tool-Calling）与视觉（Vision）能力的 **24B–32B 级多模态本地模型**即可胜任（如 **Qwen3-VL-30B / Qwen3.8-27B Q4_K_M+**、**Gemma 3 27B IT** 或 **Mistral Small 3.1 24B+**；若由人工检查 QC 网格，则 `14B–27B` 工具调用模型即可）。
+
+---
+
 ## 已测试的软硬件环境
 
 | 组件 | 测试版本 / 规格 |

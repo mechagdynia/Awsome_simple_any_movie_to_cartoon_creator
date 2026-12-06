@@ -14,6 +14,22 @@
 
 ---
 
+## 🎬 デモ動画（1回の自動実行による未編集出力）
+
+[![Demo Video](https://img.youtube.com/vi/ppiYHcLp-mY/maxresdefault.jpg)](https://youtu.be/ppiYHcLp-mY)
+
+- **YouTube で視聴：** https://youtu.be/ppiYHcLp-mY
+- **手動修正なし：** この動画は生成後に**一切の手動修正や再編集を行っていません**。本プログラムを**1回通しで自動実行（シングルパス）**したそのままの結果です。
+
+---
+
+## 🤖 AI エージェントの推奨知能レベル（クラウド＆ローカル LLM）
+
+- **テスト済みモデル：** **Gemini 4 Carbon (Medium)** および **GPT 6.2 Sol (High)** にて全工程を検証済み。
+- **ローカル AI エージェントの最小要件：** 実行スクリプトはすべて `tools/` に用意されているため、**24B〜32B クラスのマルチモーダル（Vision + Tool-Calling 対応）ローカルモデル**（例：**Qwen3-VL-30B / Qwen3.8-27B Q4_K_M+**、**Gemma 3 27B IT**、**Mistral Small 3.1 24B+**）で十分に自動実行可能です。
+
+---
+
 ## 動作確認済みハードウェア・ソフトウェア環境
 
 | 項目 | テスト済みバージョン / 仕様 |

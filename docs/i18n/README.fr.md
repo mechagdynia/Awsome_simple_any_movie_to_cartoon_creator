@@ -14,6 +14,22 @@ Pipeline universel d'animation IA sans dérive visuelle (**ComfyUI Headless + FF
 
 ---
 
+## 🎬 Vidéo de démonstration (résultat brut en une seule passe)
+
+[![Demo Video](https://img.youtube.com/vi/ppiYHcLp-mY/maxresdefault.jpg)](https://youtu.be/ppiYHcLp-mY)
+
+- **Voir sur YouTube :** https://youtu.be/ppiYHcLp-mY
+- **Aucune retouche manuelle :** Cette vidéo **n'a subi aucune retouche ni édition manuelle** — c'est le résultat brut obtenu après **un seul passage automatique** du programme.
+
+---
+
+## 🤖 Intelligence minimale de l'Agent IA (Cloud & Modèles Locaux)
+
+- **Modèles testés :** Validé de bout en bout sur **Gemini 4 Carbon (Medium)** et **GPT 6.2 Sol (High)**.
+- **Modèle IA local minimum :** Toute la logique étant pré-intégrée dans `tools/`, un **modèle local multimodal (Vision + Tool-Calling) de classe 24B–32B** suffit — ex. **Qwen3-VL-30B / Qwen3.8-27B (Q4_K_M+)**, **Gemma 3 27B IT** ou **Mistral Small 3.1 24B+**.
+
+---
+
 ## Environnement matériel et logiciel testé
 
 | Composant | Version / Spécification testée |

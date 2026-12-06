@@ -14,6 +14,24 @@ A universal, zero-drift AI animation production pipeline (**ComfyUI Headless + F
 
 ---
 
+## 🎬 Demo Video (Raw Single-Pass Output)
+
+[![Raw Single-Pass Demo Video](https://img.youtube.com/vi/ppiYHcLp-mY/maxresdefault.jpg)](https://youtu.be/ppiYHcLp-mY)
+
+- **Watch on YouTube:** https://youtu.be/ppiYHcLp-mY
+- **Zero manual post-editing:** This video was **not manually retouched or edited afterward** — it is the raw, direct result produced after **a single automated pass** of this pipeline.
+
+---
+
+## 🤖 AI Agent Intelligence Requirements (Cloud & Local LLMs)
+
+Because all heavy lifting (scene detection, GPU workflow selection, silent ComfyUI queue management, Whisper `F0`/`MFCC` lip-sync binding, and FFmpeg assembly) is pre-packaged into ready-to-run CLI scripts inside `tools/`, the orchestrating AI agent does **not** need to write pipeline code from scratch.
+
+- **Tested Frontier / Cloud Agents:** Verified end-to-end on **Gemini 4 Carbon (Medium)** and **GPT 6.2 Sol (High)**.
+- **Minimum Local AI Agent Intelligence:** To run the full automation locally (executing CLI steps from `SYSTEM_PROMPT.md`, structuring `bible.json` / `shot_list.json`, and visually inspecting `preview_grid.png` & QC contact sheets), a **24B–32B class multimodal (Vision + Tool-Calling) local model** is sufficient — e.g., **Qwen3-VL-30B / Qwen3.8-27B (Q4_K_M+)**, **Gemma 3 27B IT**, or **Mistral Small 3.1 24B+** (or a `14B–27B` coding/tool-use LLM if visual QC sheets are reviewed by a human).
+
+---
+
 ## Tested Hardware & Software Environment
 
 This pipeline was built and production-tested end-to-end on the following configuration:
