@@ -70,6 +70,23 @@ Ponieważ cała logika wykonawcza (detekcja scen, dobór profilu GPU, ciche piln
 
 ---
 
+## 📦 Modele wymagane do pobrania z Hugging Face
+
+Pobierz wyłącznie wagi odpowiadające Twojej karcie graficznej i umieść je w `ComfyUI/models/` (gotowe komendy `hf download` znajdziesz w [`install/MODELS_MANIFEST.md`](../../install/MODELS_MANIFEST.md)):
+
+| Plik modelu | Repozytorium Hugging Face | Podkatalog w `ComfyUI/models/` | Dla jakiego profilu |
+| :--- | :--- | :--- | :--- |
+| `minimax_h3_ref2va_pruned_int8_convrot.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) | `unet/` | **20 GB i 32 GB+ VRAM** |
+| `minimax_h3_ref2va_pruned-Q4_K.gguf` *(lub `fl2va-Q4_K`)* | [`unsloth/MiniMax-H3-GGUF`](https://huggingface.co/unsloth/MiniMax-H3-GGUF) | `unet/` | **8 GB i 16 GB VRAM** (GGUF) |
+| `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | `text_encoders/` | **16 / 20 / 32 GB VRAM** *(dla 8 GB wersja GGUF Q2/Q4 z `unsloth/MiniMax-H3-GGUF`)* |
+| `minimax_h3_video_vae_fp16.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_video_vae_fp16.safetensors) | `vae/` | Wszystkie profile (Video VAE) |
+| `minimax_h3_audio_vae_fp32.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors) | `vae/` | Wszystkie profile (AudioVAE do lip-syncu aktora) |
+| `minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors) | `loras/` | Przyspieszenie Turbo 4–8 kroków |
+| `minimax_h3_style_transfer_v1.0_r64.safetensors` | [`Alissonerdx/Minimax-H3-ComfyUI`](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/main/loras/minimax_h3_style_transfer_v1.0_r64.safetensors) | `loras/` | Utrzymanie stylu wycinanki / kreskówki 2D |
+| `openai/whisper-large-v3-turbo` | [`openai/whisper-large-v3-turbo`](https://huggingface.co/openai/whisper-large-v3-turbo) | `audio_encoders/openai_whisper-large-v3-turbo/` | Transkrypcja ASR i blokada fałszywego lip-syncu |
+
+---
+
 ## Szybki start
 
 ```bash

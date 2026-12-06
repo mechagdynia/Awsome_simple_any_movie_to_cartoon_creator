@@ -75,6 +75,23 @@ This pipeline was built and production-tested end-to-end on the following config
 
 ---
 
+## 📦 Models Required from Hugging Face
+
+Download only the weights matching your GPU tier and place them inside your `ComfyUI/models/` directory (full CLI commands in [`install/MODELS_MANIFEST.md`](install/MODELS_MANIFEST.md)):
+
+| Model File | Hugging Face Source | Target Path in `ComfyUI/models/` | Required For |
+| :--- | :--- | :--- | :--- |
+| `minimax_h3_ref2va_pruned_int8_convrot.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) | `unet/` | **20 GB & 32 GB+** profiles |
+| `minimax_h3_ref2va_pruned-Q4_K.gguf` *(or `fl2va-Q4_K`)* | [`unsloth/MiniMax-H3-GGUF`](https://huggingface.co/unsloth/MiniMax-H3-GGUF) | `unet/` | **8 GB & 16 GB** GGUF profiles |
+| `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | `text_encoders/` | **16 GB / 20 GB / 32 GB** profiles *(8 GB uses GGUF Q2/Q4 from `unsloth/MiniMax-H3-GGUF`)* |
+| `minimax_h3_video_vae_fp16.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_video_vae_fp16.safetensors) | `vae/` | All tiers (Video VAE) |
+| `minimax_h3_audio_vae_fp32.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors) | `vae/` | All tiers (Speaker Lip-Sync AudioVAE) |
+| `minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors` | [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors) | `loras/` | Fast 4–8 step Ref2V Turbo LoRA |
+| `minimax_h3_style_transfer_v1.0_r64.safetensors` | [`Alissonerdx/Minimax-H3-ComfyUI`](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/main/loras/minimax_h3_style_transfer_v1.0_r64.safetensors) | `loras/` | Consistent 2D style transfer LoRA |
+| `openai/whisper-large-v3-turbo` | [`openai/whisper-large-v3-turbo`](https://huggingface.co/openai/whisper-large-v3-turbo) | `audio_encoders/openai_whisper-large-v3-turbo/` | Word-timestamp ASR & anti-false-lipsync |
+
+---
+
 ## Quick Start
 
 1. **Configure & Verify Your Environment** (ComfyUI must be installed and running):
