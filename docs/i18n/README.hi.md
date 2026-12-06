@@ -1,0 +1,51 @@
+<div align="right">
+
+**🌐 Language:** [English](../../README.md) | [Polski](README.pl.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | **हिन्दी** | [العربية](README.ar.md) | [Português](README.pt.md) | [বাংলা](README.bn.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md)
+
+</div>
+
+# Awsome_simple_any_movie_to_cartoon_creator
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
+
+किसी भी लाइव-एक्शन फ़िल्म या ट्रेलर (`Input/` फ़ोल्डर से) को आपकी चुनी हुई कार्टून/एनीमेशन शैली (जैसे *South Park 2D पेपर कटआउट*, *एनीमे*, *क्लेमेशन*) में बिना किसी कैरेक्टर बदलाव (Zero-Drift) के 1080p एनीमेशन (`Output/`) में बदलने वाली संपूर्ण AI प्रोडक्शन पाइपलाइन (**ComfyUI Headless + FFmpeg + Whisper ASR + RealESRGAN**)।
+
+> **अनिवार्य आवश्यकता:** इस प्रोजेक्ट को चलाने के लिए आपके सिस्टम पर **ComfyUI पहले से इंस्टॉल और चालू होना चाहिए** (HTTP API सक्रिय, डिफ़ॉल्ट `http://127.0.0.1:8188`) तथा **FFmpeg** इंस्टॉल होना आवश्यक है।
+
+---
+
+## परीक्षित हार्डवेयर और सॉफ़्टवेयर वातावरण
+
+| घटक | परीक्षित संस्करण / विवरण |
+| :--- | :--- |
+| **ग्राफ़िक्स कार्ड (GPU)** | **AMD Radeon AI PRO R9700 (32 GB VRAM)** + 64 GB RAM *(8 GB+ VRAM वाले NVIDIA CUDA और AMD ROCm कार्ड समर्थित)* |
+| **ऑपरेटिंग सिस्टम** | Ubuntu `26.04.1 LTS` (Linux Kernel `7.0.0-44-generic`, x86_64) |
+| **ComfyUI (आवश्यक)** | **ComfyUI `v0.46.0`** (`comfyui-frontend-package 1.59.6`, Headless API) |
+| **Python (CLI स्क्रिप्ट)** | **`Python 3.14.4`** पर परीक्षित *(100% स्टैंडर्ड लाइब्रेरी — **`Python >= 3.10`** के साथ संगत)* |
+| **Python + PyTorch (ComfyUI के भीतर)** | **`Python 3.12.3`**, **`PyTorch 2.15.0+rocm10.2.0`** (HIP/ROCm `7.17` / CUDA 12.x संगत) |
+| **वीडियो और अपस्केलिंग** | **`FFmpeg 8.0.1`** + वैकल्पिक `realesrgan-ncnn-vulkan` (`realesr-animevideov3`) |
+
+---
+
+## मुख्य विशेषताएँ
+
+1. **ज़ीरो ड्रिफ़्ट (`Master Reference Pack` + `Bible Lock`):** एनीमेशन से पहले सभी किरदारों (RGBA लेयर्स सहित), खाली बैकग्राउंड और प्रॉप्स को लॉक करता है।
+2. **रेंडर से पहले सटीक आवाज़-से-किरदार लिप-सिंक मैपिंग (`AudioVAE` + `F0 Pitch` + `MFCC`):** बैकग्राउंड शोर, टीवी, फ़ोन के दूसरी तरफ़ की आवाज़ या वॉयसओवर पर होंठ हिलने की समस्या को समाप्त करता है और सही अभिनेता को पहचानता है।
+3. **फ़ाइनल डिलीवरी से पहले 2-चरणीय QC और ऑटो-रिपेयर (`tools/final_pre_delivery_qc_and_repair.py`):** डुप्लिकेट किरदारों/प्रॉप्स (Step 1) और गलत लिप-सिंक (Step 2) को स्वतः सुधारता है।
+4. **स्वचालित GPU पहचान (`8 GB / 16 GB / 20 GB / 32 GB VRAM`):** बिना जबरन मॉडल डाउनलोड किए सही वर्कफ़्लो चुनता है।
+5. **टोकन बचत (`tools/run_quiet_and_wakeup.py`):** ComfyUI कतार के दौरान **0 LLM टोकन** खर्च करता है और काम पूरा होने पर `[WAKEUP_SUMMARY]` से एजेंट को जगाता है।
+
+---
+
+## त्वरित शुरुआत
+
+```bash
+cp .env.example .env
+bash install/check_environment.sh
+cp /path/to/movie.mp4 Input/
+```
+इसके बाद [`SYSTEM_PROMPT.md`](../../SYSTEM_PROMPT.md) के साथ AI एजेंट का उपयोग करें।
+
+## लाइसेंस
+
+यह प्रोजेक्ट **MIT लाइसेंस** के अंतर्गत जारी किया गया है — विवरण के लिए [LICENSE](../../LICENSE) देखें।

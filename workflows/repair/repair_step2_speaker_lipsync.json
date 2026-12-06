@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "repair_step": 2,
+    "name": "Step 2 — Speaker-Bound AudioVAE Lip-Sync & Silent-Actor Mouth-Freeze Workflow",
+    "handles_errors": [
+      "wrong_actor_lipsync",
+      "both_actors_flapping",
+      "silent_shot_mouth_movement"
+    ],
+    "strategy": "Loads minimax_h3_audio_vae_fp32.safetensors (node 120), binds each visible actor as a separate single-pose <Picture i> paired with their isolated reference voice sample <Audio j> via ref_audios, anchors the shot's isolated vocal track on the exact timeline via MiniMaxH3AddGuide(frame_idx=0), and applies a spatial mouth-freeze mask over non-speaking actors."
+  },
+  "template_nodes": {
+    "128": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "119": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      }
+    },
+    "120": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "620": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "686": {
+      "class_type": "MiniMaxH3SigmaShift",
+      "inputs": {
+        "shift_video": 12.0,
+        "shift_audio": 3.0,
+        "model": ["620", 0]
+      }
+    },
+    "700": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": ["686", 0],
+        "lora_name": "minimax_h3_style_transfer_v1.0_r64.safetensors",
+        "strength_model": 0.75
+      }
+    },
+    "674": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": ["700", 0],
+        "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        "strength_model": 0.7
+      }
+    },
+    "123": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "124": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1.0,
+        "model": ["674", 0]
+      }
+    }
+  }
+}

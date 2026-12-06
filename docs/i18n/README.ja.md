@@ -1,0 +1,51 @@
+<div align="right">
+
+**🌐 Language:** [English](../../README.md) | [Polski](README.pl.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Português](README.pt.md) | [বাংলা](README.bn.md) | [Русский](README.ru.md) | **日本語** | [Deutsch](README.de.md) | [Français](README.fr.md)
+
+</div>
+
+# Awsome_simple_any_movie_to_cartoon_creator
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
+
+`Input/` フォルダに配置した実写映画や予告編を、キャラクターや背景のブレ（ドリフト）なしに指定したアートスタイル（*サウスパーク風2D切り絵アニメ*、*90年代セルアニメ風*、*クレイアニメ*、*ノワールコミック* など）の 1080p アニメーションへ変換し、`Output/` に出力する汎用 AI 制作パイプライン（**ComfyUI Headless + FFmpeg + Whisper ASR + RealESRGAN**）です。
+
+> **必須要件：** 本プロジェクトの実行には、**ComfyUI が事前にインストールされ起動していること**（HTTP API 有効、デフォルト `http://127.0.0.1:8188`、`.env` で設定可能）および **FFmpeg** が必要です。
+
+---
+
+## 動作確認済みハードウェア・ソフトウェア環境
+
+| 項目 | テスト済みバージョン / 仕様 |
+| :--- | :--- |
+| **GPU（グラフィックカード）** | **AMD Radeon AI PRO R9700 (32 GB VRAM)** + 64 GB RAM *(8 GB VRAM 以上の NVIDIA CUDA / AMD ROCm GPU に対応)* |
+| **OS** | Ubuntu `26.04.1 LTS` (Linux Kernel `7.0.0-44-generic`, x86_64) |
+| **ComfyUI（必須）** | **ComfyUI `v0.46.0`** (`comfyui-frontend-package 1.59.6`, Headless API モード) |
+| **Python（CLI オーケストレーター）** | **`Python 3.14.4`** でテスト済み *(標準ライブラリのみ使用 — **`Python >= 3.10`** 互換)* |
+| **Python + PyTorch（ComfyUI 内部）** | **`Python 3.12.3`**, **`PyTorch 2.15.0+rocm10.2.0`** (HIP/ROCm `7.17` / CUDA 12.x 互換) |
+| **動画処理・アップスケール** | **`FFmpeg 8.0.1`** + 任意で `realesrgan-ncnn-vulkan` (`realesr-animevideov3`) |
+
+---
+
+## 主な特徴
+
+1. **ゼロ・ドリフト設計（`Master Reference Pack` + `Bible Lock`）：** アニメーション生成前にキャラクター設定画（RGBA レイヤー付き）、無人背景プレート、小道具を生成・固定します。
+2. **レンダリング前の高精度「声×俳優」リップシンク紐付け（`AudioVAE` + `F0 基本周波数` + `MFCC`）：** 環境音、背景のテレビ音声、電話越しの相手の声、ナレーションによる誤った口パクを防止し、正しい話者のみ口を動かします。
+3. **納品前の2段階自動 QC・修復（`tools/final_pre_delivery_qc_and_repair.py`）：** ステップ1でキャラクターや小道具の重複・参照ズレを修復し、ステップ2で `AudioVAE` により話者リップシンクをインプレース修復します。
+4. **GPU VRAM 自動判定（`8 GB / 16 GB / 20 GB / 32 GB VRAM`）：** 不要なモデルの強制ダウンロードを行わずに最適なワークフローを選択します。
+5. **AI エージェントのトークン節約（`tools/run_quiet_and_wakeup.py`）：** ComfyUI キュー待機中のトークン消費は **0** で、完了時に `[WAKEUP_SUMMARY]` でエージェントを再開させます。
+
+---
+
+## クイックスタート
+
+```bash
+cp .env.example .env
+bash install/check_environment.sh
+cp /path/to/movie.mp4 Input/
+```
+[`SYSTEM_PROMPT.md`](../../SYSTEM_PROMPT.md) を使って AI エージェントから実行するか、メイン README の CLI 手順で実行してください。
+
+## ライセンス
+
+**MIT ライセンス** の下で公開されています — 詳細は [LICENSE](../../LICENSE) をご覧ください。

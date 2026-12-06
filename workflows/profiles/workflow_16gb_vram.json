@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "profile": "16gb",
+    "target_vram_gb": 16,
+    "description": "16 GB VRAM profile: MiniMax-H3 Q4_K / INT8 with --lowvram block offload + Qwen3VL NVFP4-AWQ, 512x288 base resolution, max 39 frames per chunk, stage-barrier batch_size=2 + Vulkan 1080p upscale.",
+    "gen_width": 512,
+    "gen_height": 288,
+    "max_chunk_frames": 39,
+    "batch_size": 2,
+    "stage_barrier": true,
+    "steps": 8,
+    "lora_style_strength": 0.75
+  },
+  "template_nodes": {
+    "128": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "119": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      }
+    },
+    "620": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned-Q4_K.gguf"
+      }
+    },
+    "686": {
+      "class_type": "MiniMaxH3SigmaShift",
+      "inputs": {
+        "shift_video": 12.0,
+        "shift_audio": 3.0,
+        "model": ["620", 0]
+      }
+    },
+    "700": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": ["686", 0],
+        "lora_name": "minimax_h3_style_transfer_v1.0_r64.safetensors",
+        "strength_model": 0.75
+      }
+    },
+    "674": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": ["700", 0],
+        "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        "strength_model": 0.7
+      }
+    },
+    "123": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "124": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1.0,
+        "model": ["674", 0]
+      }
+    }
+  }
+}

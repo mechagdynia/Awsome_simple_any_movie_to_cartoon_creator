@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "profile": "8gb",
+    "target_vram_gb": 8,
+    "description": "8 GB VRAM profile: GGUF Q4 quantized UNET + CPU/Q3 text encoder offload, 480x272 base resolution, max 22 frames per chunk, 1 item per run + Vulkan 1080p upscale.",
+    "gen_width": 480,
+    "gen_height": 272,
+    "max_chunk_frames": 22,
+    "batch_size": 1,
+    "stage_barrier": false,
+    "steps": 6,
+    "lora_style_strength": 0.75
+  },
+  "template_nodes": {
+    "128": {
+      "class_type": "CLIPLoaderGGUF",
+      "inputs": {
+        "clip_name": "umt5-xxl-encoder-Q3_K_M.gguf",
+        "type": "wan",
+        "device": "cpu"
+      }
+    },
+    "119": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "wan_2.1_vae.safetensors"
+      }
+    },
+    "620": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned-Q4_K.gguf"
+      }
+    },
+    "123": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "124": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "scheduler": "simple",
+        "steps": 6,
+        "denoise": 1.0,
+        "model": ["620", 0]
+      }
+    }
+  }
+}

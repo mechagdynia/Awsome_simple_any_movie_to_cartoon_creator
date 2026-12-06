@@ -1,0 +1,6 @@
+# Core orchestrator scripts in tools/ use ONLY Python 3.10+ standard library + FFmpeg!
+# Optional ASR packages (only if running Whisper directly on host instead of inside ComfyUI container):
+# faster-whisper>=1.0.3
+# torch>=2.4.0
+# transformers>=4.46.0
+# librosa>=0.10.2

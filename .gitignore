@@ -1,0 +1,14 @@
+# Ignore local environment overrides, intermediate renders, and media
+.env
+work/
+__pycache__/
+*.pyc
+*.part.mp4
+*.part.png
+*.tmp.png
+Input/*.mp4
+Input/*.mkv
+Input/*.mov
+Input/*.wav
+Output/*.mp4
+Output/*.png

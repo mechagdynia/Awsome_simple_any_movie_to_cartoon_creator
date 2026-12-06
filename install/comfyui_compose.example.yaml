@@ -1,0 +1,31 @@
+# Example Headless ComfyUI Docker Compose (Anti-OOM configured for AMD ROCm & NVIDIA)
+services:
+  comfyui:
+    container_name: docker-comfyUI
+    image: local/comfyui:latest
+    ports:
+      - "127.0.0.1:8188:8188"
+    volumes:
+      - ./comfyui/models:/opt/ComfyUI/models:ro
+      - ./comfyui/input:/opt/ComfyUI/input
+      - ./comfyui/output:/opt/ComfyUI/output
+      - ./comfyui/temp:/comfy-tmp
+    environment:
+      PYTORCH_ALLOC_CONF: garbage_collection_threshold:0.8,max_split_size_mb:512
+      PYTORCH_HIP_ALLOC_CONF: garbage_collection_threshold:0.8,max_split_size_mb:512
+      HIP_FORCE_DEV_KERNARG: "1"
+    # For AMD ROCm uncomment devices:
+    # devices:
+    #   - /dev/kfd:/dev/kfd
+    #   - /dev/dri/renderD128:/dev/dri/renderD128
+    command:
+      - --listen
+      - 0.0.0.0
+      - --temp-directory
+      - /comfy-tmp
+      - --preview-method
+      - none
+      - --disable-dynamic-vram
+      - --cache-none
+      - --reserve-vram
+      - "2"
